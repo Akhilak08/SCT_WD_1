@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Landing Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    color:white;
+    background: linear-gradient(-45deg,#0f172a,#1e3a8a,#312e81,#0f172a);
+    background-size:400% 400%;
+    animation: bg 10s ease infinite;
+    overflow-x:hidden;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.05);
+    z-index:1000;
+    transition:0.4s;
+}
+
+nav.scrolled{
+    background:rgba(0,0,0,0.7);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    background:linear-gradient(45deg,#38bdf8,#a78bfa);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* NAV LINKS */
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    position:relative;
+}
+
+/* Hover underline */
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    left:0;
+    bottom:-5px;
+    background:linear-gradient(45deg,#38bdf8,#a78bfa);
+    transition:0.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.nav-links a.active{
+    color:#a78bfa;
+}
+
+/* MOBILE MENU */
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    cursor:pointer;
+}
+
+.menu-toggle div{
+    width:25px;
+    height:3px;
+    background:white;
+    margin:4px;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    position:relative;
+}
+
+/* Glowing blobs */
+.blob{
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:radial-gradient(circle,#22d3ee,#8b5cf6);
+    border-radius:50%;
+    filter:blur(80px);
+    animation:float 6s infinite ease-in-out;
+}
+
+.blob:nth-child(1){ top:10%; left:10%; }
+.blob:nth-child(2){ bottom:10%; right:10%; }
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-30px);}
+}
+
+/* HERO TEXT */
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+    background:linear-gradient(to right,#38bdf8,#a78bfa);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    color:#cbd5f5;
+    margin-bottom:25px;
+}
+
+/* BUTTON */
+.hero button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#38bdf8,#a78bfa);
+    cursor:pointer;
+    color:black;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(167,139,250,0.5);
+}
+
+.hero button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px rgba(56,189,248,0.9);
+}
+
+/* SECTIONS */
+section{
+    padding:100px 20px;
+    text-align:center;
+    opacity:0;
+    transform:translateY(50px);
+    transition:0.6s;
+}
+
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+section:nth-child(even){
+    background:#1e293b;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .menu-toggle{
+        display:flex;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        right:-100%;
+        width:100%;
+        flex-direction:column;
+        background:#0f172a;
+        text-align:center;
+        transition:0.4s;
+    }
+
+    .nav-links.active{
+        right:0;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+    <div class="logo">Akhila</div>
+
+    <div class="menu-toggle" id="menu-toggle">
+        <div></div><div></div><div></div>
+    </div>
+
+    <div class="nav-links" id="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="blob"></div>
+    <div class="blob"></div>
+
+    <div>
+        <h1>Responsive Landing Page</h1>
+        <p>Modern UI with animations & interactive navigation</p>
+        <button>Get Started</button>
+    </div>
+</section>
+
+<section id="about"><h2>About</h2><p>Modern responsive design with smooth UI.</p></section>
+<section id="services"><h2>Services</h2><p>Web development & UI design.</p></section>
+<section id="contact"><h2>Contact</h2><p>Reach out for collaboration.</p></section>
+
+<script>
+// NAV SCROLL EFFECT
+window.addEventListener("scroll", () => {
+    document.getElementById("navbar")
+    .classList.toggle("scrolled", window.scrollY > 50);
+});
+
+// MOBILE MENU
+const toggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+toggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+// ACTIVE LINK
+const links = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+    let fromTop = window.scrollY + 100;
+
+    links.forEach(link => {
+        let section = document.querySelector(link.getAttribute("href"));
+
+        if(section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop){
+            link.classList.add("active");
+        } else {
+            link.classList.remove("active");
+        }
+    });
+});
+
+// SCROLL ANIMATION
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        let top = window.scrollY;
+        let offset = sec.offsetTop - 400;
+
+        if(top > offset){
+            sec.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
